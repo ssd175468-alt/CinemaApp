@@ -1,0 +1,39 @@
+﻿@model CinemaApp.Models.Cinema
+
+@{
+    ViewData["Title"] = "Добавить кинотеатр";
+}
+
+<h1>Добавление нового кинотеатра</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="Например: Кинотеатр Заря" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Profit" class="control-label"></label>
+                <input asp-for="Profit" class="form-control" placeholder="Например: 1250000" />
+                <span asp-validation-for="Profit" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Добавить" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
